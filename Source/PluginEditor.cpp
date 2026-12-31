@@ -1,8 +1,6 @@
 #include "PluginEditor.h"
 
-void PedalLookAndFeelV2::drawRotarySlider (juce::Graphics& g, int x, int y, int width, int height,
-                                           float sliderPos, float rotaryStartAngle, float rotaryEndAngle,
-                                           juce::Slider&)
+void PedalLookAndFeel::drawRotarySlider (...)
 {
     auto bounds = juce::Rectangle<int> (x, y, width, height).toFloat().reduced (8.0f);
     auto radius = juce::jmin (bounds.getWidth(), bounds.getHeight()) * 0.5f;
