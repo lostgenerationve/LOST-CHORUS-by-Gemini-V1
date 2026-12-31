@@ -2,12 +2,17 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 #include "PluginProcessor.h"
 
-class PedalLookAndFeel : public juce::LookAndFeel_V4
+class PedalLookAndFeelV2 : public juce::LookAndFeel_V4
 {
 public:
+    PedalLookAndFeelV2()
+    {
+        setColour (juce::Slider::thumbColourId, juce::Colours::white);
+    }
+
     void drawRotarySlider (juce::Graphics& g, int x, int y, int width, int height,
                            float sliderPos, float rotaryStartAngle, float rotaryEndAngle,
-                           juce::Slider&) override;
+                           juce::Slider& slider) override;
 };
 
 class LostChorusAudioProcessorEditor : public juce::AudioProcessorEditor, private juce::Timer
@@ -24,7 +29,7 @@ private:
     void drawScrew (juce::Graphics& g, float cx, float cy, float r);
 
     LostChorusAudioProcessor& audioProcessor;
-    PedalLookAndFeel pedalLookAndFeel;
+    PedalLookAndFeelV2 pedalLookAndFeel;
 
     juce::Slider rateSlider;
     juce::ToggleButton depthToggle;
