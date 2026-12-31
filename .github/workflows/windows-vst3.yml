@@ -1,0 +1,28 @@
+name: Build Windows VST3
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -A x64 -DCMAKE_BUILD_TYPE=Release
+      - name: Build VST3
+        run: cmake --build build --config Release --target LOST_CHORUS_VST3
+      - name: Package
+        shell: pwsh
+        run: |
+          $plugin = Get-ChildItem -Path build -Directory -Recurse -Filter "LOST CHORUS.vst3" | Select-Object -First 1
+          if (-not $plugin) { throw "VST3 bundle not found after build." }
+          Compress-Archive -Path $plugin.FullName -DestinationPath "LOST-CHORUS-Windows-x64-VST3.zip" -Force
+      - name: Upload VST3 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LOST-CHORUS-Windows-x64-VST3
+          path: LOST-CHORUS-Windows-x64-VST3.zip
+          if-no-files-found: error
